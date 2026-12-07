@@ -1,0 +1,21 @@
+{
+  "name": "chat-with-notes",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "ingest": "tsx main.ts ingest",
+    "ask": "tsx main.ts ask",
+    "chat": "tsx main.ts chat"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.70.0",
+    "@huggingface/transformers": "^3.7.0",
+    "pg": "^8.13.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.11.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.0.0"
+  }
+}
