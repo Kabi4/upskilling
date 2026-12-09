@@ -1,0 +1,21 @@
+{
+  "name": "splitwise",
+  "version": "1.0.0",
+  "description": "",
+  "main": "splitwise.ts",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "ts-node splitwise.ts",
+    "dev": "mkdir -p logs && nodemon --watch splitwise.ts --exec 'ts-node splitwise.ts 2>&1 | tee -a logs/app.log'"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "nodemon": "^3.1.14",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
