@@ -19,10 +19,11 @@ The goal is to demonstrate that I don't just understand *what* to build — I un
 | [Parking Lot](./parking-lot/) | OOP Design, Multi-floor management, Dynamic pricing, Ticket system | ✅ Done |
 | Rate Limiter | Token bucket, Sliding window, Distributed counters | 🔜 Coming |
 | URL Shortener | Hashing, Collision handling, Caching, Redirect logic | 🔜 Coming |
-| LRU Cache | Doubly linked list + HashMap, O(1) eviction | 🔜 Coming |
+| [LRU Cache](./lru-cache/) | Doubly linked list + HashMap, O(1) eviction | ✅ Done |
 | Ride Sharing (Uber) | Matching algorithms, Geolocation, State machines | 🔜 Coming |
 | Notification Service | Fan-out patterns, Priority queues, Delivery guarantees | 🔜 Coming |
 | Distributed Cache | Consistent hashing, Replication, TTL management | 🔜 Coming |
+| [Chat With My Notes](./chat-with-notes/) | RAG, Embeddings, pgvector (HNSW), Chunking, Retrieval + LLM answers | ✅ Done |
 
 ---
 
