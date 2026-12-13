@@ -17,13 +17,14 @@ The goal is to demonstrate that I don't just understand *what* to build — I un
 | Problem | Concepts Covered | Status |
 |---|---|---|
 | [Parking Lot](./parking-lot/) | OOP Design, Multi-floor management, Dynamic pricing, Ticket system | ✅ Done |
-| Rate Limiter | Token bucket, Sliding window, Distributed counters | 🔜 Coming |
+| [Rate Limiter](./rate-limiter/) | Sliding window (per-second circular buffer), Per-user limits, Paid API keys with custom rate/window, 429 + retry-after, Built-in test suite | ✅ Done |
 | URL Shortener | Hashing, Collision handling, Caching, Redirect logic | 🔜 Coming |
 | [LRU Cache](./lru-cache/) | Doubly linked list + HashMap, O(1) eviction | ✅ Done |
 | Ride Sharing (Uber) | Matching algorithms, Geolocation, State machines | 🔜 Coming |
 | Notification Service | Fan-out patterns, Priority queues, Delivery guarantees | 🔜 Coming |
 | Distributed Cache | Consistent hashing, Replication, TTL management | 🔜 Coming |
 | [Chat With My Notes](./chat-with-notes/) | RAG, Embeddings, pgvector (HNSW), Chunking, Retrieval + LLM answers | ✅ Done |
+| [Queues & Async Processing](./system-design/04-queues-and-async-processing/notes.md) | SQS vs SNS vs Kafka, At-least-once delivery, Idempotency keys, Dead-letter queues, FIFO / partition ordering | ✅ Done (notes) |
 
 ---
 
@@ -80,6 +81,49 @@ Parked Successfully — ticket XY98ZA1234. Floor 1 at spot 1A.
 trying to unpark with ticket XY98ZA1234.
 Vehicle unparked successfully. Collect amount $4200.
 ```
+
+---
+
+## Deep Dive: Rate Limiter
+
+### Problem
+Limit how many requests a user can make in a time window, tell rejected callers when to retry, and let paying users use API keys with higher limits.
+
+### Key Design Decisions
+
+**Sliding window with a circular buffer**
+Each user holds an array with one counter per second of the window (`requestTimes`). A request increments `requestTimes[time % window]`. Before every check, slots that have aged out since the last update are cleared, so the sum of the array is the number of requests in the last `window` seconds.
+
+**Fast reset after idle**
+If more than a full window has passed since the user's last call, the whole array is reset in one step.
+
+**Retry-after**
+When a user is over the limit, the limiter scans forward through the buffer to find the next free slot and returns `429` with `Try again in N seconds`. The scan is capped at the window size so it can never loop forever.
+
+**API keys**
+A user can own keys with their own `rate` and `timeWindow`. A key is checked for existence and expiry before its limits replace the defaults.
+
+### Running It
+
+```bash
+cd rate-limiter
+npm install
+npm run dev     # nodemon + ts-node, reruns the tests on every save
+```
+
+The file ends with a small test harness that prints each test's PASS/FAIL together with the logs it produced.
+
+---
+
+## Deep Dive: Queues and Async Processing
+
+Written as study notes with interview questions and model answers, using a multi-tenant booking app as the running example. See [`system-design/04-queues-and-async-processing/notes.md`](./system-design/04-queues-and-async-processing/notes.md).
+
+- **Why queues**: reply to the user after the booking is saved, and push email, SMS, receipts and analytics to background workers
+- **SQS vs SNS vs Kafka**: queue vs fan-out vs replayable log, and when to pick each
+- **At-least-once delivery**: why duplicates happen and how idempotency keys make retries safe
+- **Dead-letter queues**: isolating poison messages and replaying them after a fix
+- **Ordering**: FIFO queues and Kafka partition keys, plus a worked example of out-of-order events
 
 ---
 
